@@ -807,7 +807,7 @@ def create_power_bank_unit(
         require_roles(
             StaffRole.SUPER_ADMIN,
             StaffRole.RENTAL_OFFICER,
-            StaffRole.LOGISTICS_OFFICER,
+            StaffRole.SUPPORT_OFFICER,
         )
     ),
 ):
@@ -839,7 +839,7 @@ def list_power_bank_units(
         require_roles(
             StaffRole.SUPER_ADMIN,
             StaffRole.RENTAL_OFFICER,
-            StaffRole.LOGISTICS_OFFICER,
+            StaffRole.SUPPORT_OFFICER,
             StaffRole.VIEWER,
         )
     ),
@@ -861,7 +861,7 @@ def update_power_bank_unit_status(
         require_roles(
             StaffRole.SUPER_ADMIN,
             StaffRole.RENTAL_OFFICER,
-            StaffRole.LOGISTICS_OFFICER,
+            StaffRole.SUPPORT_OFFICER,
         )
     ),
 ):

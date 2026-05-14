@@ -28,7 +28,6 @@ ADMIN_ROLES: set[StaffRole] = {
     StaffRole.VERIFICATION_OFFICER,
     StaffRole.RENTAL_OFFICER,
     StaffRole.FINANCE_OFFICER,
-    StaffRole.LOGISTICS_OFFICER,
     StaffRole.SUPPORT_OFFICER,
 }
 

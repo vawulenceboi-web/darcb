@@ -242,5 +242,19 @@ def serialize_access_card(card: AccessCard) -> dict[str, Any]:
     }
 
 
+def card_status_validation_message(card_status: CardStatus) -> tuple[bool, str]:
+    if card_status == CardStatus.ACTIVE:
+        return True, 'Card is valid. Enter PIN to continue.'
+    if card_status == CardStatus.UNREGISTERED:
+        return False, 'Card is unregistered. Activate it with Darcbugs staff first.'
+    if card_status == CardStatus.BLOCKED:
+        return False, 'Card is blocked. Contact Darcbugs support.'
+    if card_status == CardStatus.DISABLED:
+        return False, 'Card is disabled. Contact Darcbugs support.'
+    if card_status == CardStatus.LOST:
+        return False, 'Card has been reported lost.'
+    return False, 'Card is invalid. Contact Darcbugs.'
+
+
 def is_card_usable_for_scan(card: AccessCard) -> bool:
     return card.status in {CardStatus.ACTIVE, CardStatus.UNREGISTERED}
