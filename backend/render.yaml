@@ -1,0 +1,83 @@
+services:
+  - type: redis
+    name: darcbugs-redis
+    plan: starter
+    ipAllowList: []
+
+  - type: web
+    name: darcbugs-api
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: FASTAPI_ENV
+        value: production
+      - key: FASTAPI_REDIS_URL
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+      - key: FASTAPI_CELERY_BROKER_URL
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+      - key: FASTAPI_CELERY_RESULT_BACKEND
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+
+  - type: worker
+    name: darcbugs-worker
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: celery -A app.celery_app.celery_app worker --loglevel=info
+    plan: starter
+    envVars:
+      - key: FASTAPI_ENV
+        value: production
+      - key: FASTAPI_REDIS_URL
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+      - key: FASTAPI_CELERY_BROKER_URL
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+      - key: FASTAPI_CELERY_RESULT_BACKEND
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+
+  - type: worker
+    name: darcbugs-beat
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: celery -A app.celery_app.celery_app beat --loglevel=info
+    plan: starter
+    envVars:
+      - key: FASTAPI_ENV
+        value: production
+      - key: FASTAPI_REDIS_URL
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+      - key: FASTAPI_CELERY_BROKER_URL
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
+      - key: FASTAPI_CELERY_RESULT_BACKEND
+        fromService:
+          type: redis
+          name: darcbugs-redis
+          property: connectionString
